@@ -15,6 +15,8 @@ Optional:
         - allow_origins (optional)
         - expose_headers (optional)
         - max_age (optional)
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -30,6 +32,9 @@ EOT
       allow_origins     = optional(set(string))
       expose_headers    = optional(set(string))
       max_age           = optional(number)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
     }))
   }))
   validation {

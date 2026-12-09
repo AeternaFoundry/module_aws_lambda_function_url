@@ -18,5 +18,12 @@ resource "aws_lambda_function_url" "lambda_function_urls" {
       max_age           = cors.value.max_age
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
